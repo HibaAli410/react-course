@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>React Basics</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev@8.6.4/external-library.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+    <script type="text/babel">
+      function products() {
+        <>
+          <input />
+          <button>Add to Cart</button>
+        </>;
+      }
+      function App() {
+        // Variables
+        let packofsocks = 10;
+        let eachshirt = 8;
+        let shirt = 2 * eachshirt;
+        let productcost = packofsocks + shirt;
+
+        return (
+          <div>
+            <h2>Shopping List</h2>
+
+            <div>
+              <h3>Cotton Socks</h3>
+              <p>Price: ${packofsocks}</p>
+            </div>
+
+            <div>
+              <h3>Shirts</h3>
+              <p>Single Shirt: ${eachshirt}</p>
+              <p>Two Shirts: ${shirt}</p>
+            </div>
+
+            <hr />
+            <h3>Total Product Cost: ${productcost}</h3>
+          </div>
+        );
+      }
+
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>

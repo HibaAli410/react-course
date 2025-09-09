@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>TAsk</title>
+  </head>
+  <body>
+    <div class="container"></div>
+    <script src="https://unpkg.com/supersimpledev@8.6.4/external-library.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+    <script type="text/babel">
+      function ProductDetail({ cottonsocks, tennisball, plainTshirt }) {
+        return (
+          <>
+            <h3>Cotton Socks</h3>
+            <h3>Price:${cottonsocks}</h3>
+            <button>Add to Cart</button>
+
+            <h3>Tennis Balls</h3>
+            <h3>Price:${tennisball}</h3>
+            <button>Add to Cart</button>
+
+            <h3>Plain T-Shirt</h3>
+            <h3>Price:${plainTshirt}</h3>
+            <button>Add to Cart</button>
+          </>
+        );
+      }
+      function FormButtons() {
+        return (
+          <>
+            <p>Hello Wellcome To my Website</p>
+            <button>Login</button>
+            <button>Sign up</button>
+          </>
+        );
+      }
+      function Order({ productcost, shippingcost }) {
+        let totalcost = productcost + shippingcost;
+        return (
+          <>
+            <span>Product Cost:$ {productcost}</span>
+            <br />
+            <span>Shipping Cost:$ {shippingcost}</span>
+            <br />
+            <span>Total Cost:$ {totalcost}</span>
+            <br />
+          </>
+        );
+      }
+      function App() {
+        return (
+          <>
+            <ProductDetail
+              cottonsocks={10.9}
+              tennisball={6}
+              plainTshirt={7.99}
+            />
+            <hr />
+            <Order productcost={10} shippingcost={9} />
+            <button>Place your order</button>
+            <FormButtons />
+          </>
+        );
+      }
+      const container = document.querySelector(".container");
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>

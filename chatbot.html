@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>ChatBot</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev@8.6.4/external-library.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+    <script type="text/babel">
+      function ChatInput() {
+        return (
+          <>
+            <input placeholder="Send a message to a Chatbot" size="30" />
+            <button>Send</button>
+          </>
+        );
+      }
+      function ChatMessage({ message, sender }) {
+        // const message = props.message;
+        // const sender = props.sender;
+        // ChatMessage(props) we dont need this, this
+        // const { messge, sender} = props;
+        /*
+        if (sender === 'robot' ){
+          return(
+            <div>
+                <img src="robot.png" width="40" height="40" />
+                {message}
+            </div>
+          )
+        }
+        */
+        return (
+          <div>
+            {sender === "robot" && (
+              <img src="robot.png" width="40" height="40" />
+            )}
+            {message}
+            {sender === "user" && <img src="user.png" width="40" height="40" />}
+          </div>
+        );
+      }
+      function App() {
+        return (
+          <>
+            <ChatInput />
+            <ChatMessage message="hello Chatbot" sender="user" />
+            <ChatMessage message="Hello! How can I help you?" sender="robot" />
+            <ChatMessage message="Can You get me todays date?" sender="user" />
+            <ChatMessage message="Today is sep 11" sender="robot" />
+          </>
+        );
+      }
+
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>
