@@ -52,6 +52,7 @@
         );
       }
       function App() {
+       
         return (
           <>
             <ProductDetail
@@ -60,7 +61,10 @@
               plainTshirt={7.99}
             />
             <hr />
-            <Order productcost={10} shippingcost={9} />
+            <Order 
+            productcost={10} 
+            shippingcost={9} 
+            />
             <button>Place your order</button>
             <FormButtons />
           </>

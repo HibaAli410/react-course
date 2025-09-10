@@ -46,14 +46,38 @@
         );
       }
       function App() {
+         const chatMessages = [{
+          message: 'hello Chatbot',
+          sender: 'user'
+
+        },{
+          message: 'Hello! How can I help you?',
+          sender: 'robot'
+        },{
+           message: 'Can You get me todays date?',
+          sender: 'user'
+        },{
+          message: 'Today is sep 11',
+          sender: 'robot'
+        }];
+        // .map() goes through each value or object and run the function and converts it into a new value 
+        const chatMessageComponents = chatMessages.map((ChatMessage)=> {
+          return(
+          
+            <chatMessage 
+            message={chatMessages.message}
+            sender={chatMessage.sender} 
+            />
+          )
+           
+        })
+
+
         return (
           <>
             <ChatInput />
-            <ChatMessage message="hello Chatbot" sender="user" />
-            <ChatMessage message="Hello! How can I help you?" sender="robot" />
-            <ChatMessage message="Can You get me todays date?" sender="user" />
-            <ChatMessage message="Today is sep 11" sender="robot" />
-          </>
+            {chatMessageComponents}
+            </>
         );
       }
 
